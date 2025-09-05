@@ -64,7 +64,7 @@
       <input type="file" name="image" required /><br /><br />
 
       <label>PV Value:</label>
-      <input type="number" name="pv" required /><br /><br />
+      <input type="number" name="pv" step="any" required /><br /><br />
 
       <button type="submit">Upload</button>
     </form>
@@ -83,9 +83,7 @@
       const getLatestBtn = document.getElementById("getLatestBtn");
 
       async function fetchLatest() {
-        const latestRes = await fetch(
-          "https://t0glcfk9-5000.inc1.devtunnels.ms/latest"
-        );
+        const latestRes = await fetch("http://localhost:5000/latest");
         const latestData = await latestRes.json();
 
         if (latestData.image) {
